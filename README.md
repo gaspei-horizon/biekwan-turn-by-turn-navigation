@@ -148,14 +148,9 @@ socketManager.listenToTripRoute(
       print('Closest point: ${closest.lat}, ${closest.lng} (${closest.distance}m away)');
     }
     
-    // Access route steps for turn-by-turn instructions
-    final steps = routingResponse.steps;
-    if (steps != null && steps.isNotEmpty) {
-      final nextStep = steps.first;
-      print('Next instruction: ${nextStep.htmlInstructions}');
-      print('Maneuver: ${nextStep.maneuver}');
-      print('Distance to next turn: ${nextStep.distance?.text}');
-    }
+    // Contains an array of Latlngs which can be converted into polyline
+    routingResponse.reducedPolyline;
+    
   },
 );
 ```

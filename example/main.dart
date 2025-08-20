@@ -112,7 +112,8 @@ void main() async {
       final closest = routingResponse.closest;
       print('Closest point: ${closest?.lat}, ${closest?.lng} (${closest?.distance}m away)');
 
-
+      final tripRoutes = routingResponse.reducedPolyline;
+      print('------ trip routes');
     },
   );
 
